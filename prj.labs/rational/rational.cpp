@@ -104,15 +104,16 @@ std::ostream& Rational::write_to(std::ostream& ostrm) const noexcept {
 }
 
 std::istream& Rational::read_from(std::istream& istrm) noexcept {
-  char sep;
-  std::int32_t n, d;
-  if (istrm >> n >> sep >> d) {
-    if (sep != '/') {
-      istrm.setstate(std::ios_base::failbit);
-    } else if (d == 0) {
-      istrm.setstate(std::ios_base::failbit);
-    } else {
+  std::int32_t n{}, d{};
+  char sep{};
+
+  istrm >> n >> sep >> d;
+
+  if (istrm) {
+    if (sep == '/' && d != 0) {
       *this = Rational(n, d);
+    } else {
+      istrm.setstate(std::ios_base::failbit);
     }
   }
   return istrm;

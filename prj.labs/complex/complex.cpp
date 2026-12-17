@@ -72,9 +72,17 @@ std::ostream& Complex::write_to(std::ostream& ostrm) const noexcept {
 }
 
 std::istream& Complex::read_from(std::istream& istrm) noexcept {
-  char left, sep, right;
-  if (istrm >> left >> re >> sep >> im >> right) {
-    if (left != leftBrace || sep != separator || right != rightBrace) {
+  double real{};
+  double imag{};
+  char left{}, sep{}, right{};
+
+  istrm >> left >> real >> sep >> imag >> right;
+
+  if (istrm) {
+    if (left == leftBrace && sep == separator && right == rightBrace) {
+      re = real;
+      im = imag;
+    } else {
       istrm.setstate(std::ios_base::failbit);
     }
   }
