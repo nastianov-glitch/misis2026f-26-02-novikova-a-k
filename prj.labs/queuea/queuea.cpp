@@ -57,7 +57,7 @@ void QueueA::pop() noexcept {
 }
 
 void QueueA::push(const T val) {
-  if (data_ == nullptr) {
+  if (nullptr == data_) {
     size_ = 2;
     data_ = new T[size_];
   }
@@ -66,46 +66,33 @@ void QueueA::push(const T val) {
     head_ = 0;
     tail_ = 0;
   } else {
-    // полная, если следующий за tail == head
-    if (((tail_ + 1) % size_) == head_) {
-      // resize ×2
-      const std::ptrdiff_t old_size = size_;
-      const std::ptrdiff_t cnt = count();          // == old_size
-      T* new_data = new T[old_size * 2];
+    if (head_ == (tail_ + 1) % size_) {
+      std::ptrdiff_t old_count = count();
+      T* new_data = new T[size_ * 2];
 
       if (head_ <= tail_) {
-        std::copy(data_ + head_, data_ + tail_ + 1, new_data);
+        std::copy(data_ + head_,
+                  data_ + tail_ + 1,
+                  new_data);
       } else {
-        std::copy(data_ + head_, data_ + old_size, new_data);
-        std::copy(data_, data_ + tail_ + 1, new_data + (old_size - head_));
+        std::copy(data_ + head_,
+                  data_ + size_,
+                  new_data);
+
+        std::copy(data_,
+                  data_ + tail_ + 1,
+                  new_data + size_ - head_);
       }
 
       delete[] data_;
       data_ = new_data;
-      size_ = old_size * 2;
+      size_ *= 2;
       head_ = 0;
-      tail_ = cnt - 1;
+      tail_ = old_count;
     } else {
       tail_ = (tail_ + 1) % size_;
     }
   }
+
   data_[tail_] = val;
-}
-
-QueueA::T& QueueA::top() {
-  if (is_empty()) {
-    throw std::logic_error("QueueA - try get top from empty queue.");
-  }
-  return data_[head_];
-}
-
-const QueueA::T& QueueA::top() const {
-  if (is_empty()) {
-    throw std::logic_error("QueueA - try get top from empty queue.");
-  }
-  return data_[head_];
-}
-
-void QueueA::clear() noexcept {
-  head_ = -1;
 }
