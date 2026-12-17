@@ -12,6 +12,7 @@ target_link_libraries(rational_io_test PRIVATE rational)
 
 add_executable(queuea_test queuea_test.cpp)
 target_link_libraries(queuea_test PRIVATE queuea_lib)
+target_link_libraries(queuea_test PRIVATE doctest::doctest)
 
 add_executable(stacka_test stacka_test.cpp)
 target_link_libraries(stacka_test PRIVATE stacka_lib)

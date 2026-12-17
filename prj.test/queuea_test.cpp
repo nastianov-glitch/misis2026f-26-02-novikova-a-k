@@ -65,6 +65,31 @@ TEST_CASE("Wrap-around after pops") {
     CHECK(q.is_empty() == true);
 }
 
+TEST_CASE("Pop on empty does not crash") {
+    QueueA q;
+    q.pop(); // Не должно быть падения/UB
+    CHECK(q.is_empty() == true);
+}
+
+TEST_CASE("Self-assignment") {
+    QueueA q;
+    q.push(10);
+    q.push(20);
+    q = q; // Самоприсваивание
+    CHECK(q.top() == 10);
+    q.pop();
+    CHECK(q.top() == 20);
+}
+TEST_CASE("Clear works and allows reuse") {
+    QueueA q;
+    for (int i = 0; i < 5; ++i) q.push(i);
+    q.clear();
+    CHECK(q.is_empty() == true);
+    
+    q.push(42);
+    CHECK(q.top() == 42);
+    CHECK(q.is_empty() == false);
+}
 TEST_CASE("Top on empty throws") {
     QueueA q;
     CHECK_THROWS(q.top());

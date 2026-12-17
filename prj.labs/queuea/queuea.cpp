@@ -5,11 +5,10 @@
 
 QueueA::QueueA(const QueueA& src) {
   if (!src.is_empty()) {
-    std::ptrdiff_t count = src.count();
-    head_ = 0;
-    tail_ = count - 1;
-    size_ = (count + 4) / 4 * 4;
+    size_ = src.size_;
     data_ = new T[size_];
+    head_ = 0;
+    tail_ = src.count() - 1;
     if (src.head_ <= src.tail_) { 
       std::copy(src.data_ + src.head_, src.data_ + src.tail_ + 1, data_);
     } else {
@@ -18,8 +17,6 @@ QueueA::QueueA(const QueueA& src) {
     }
   }
 }
-
-// ... остальное без изменений
 
 QueueA& QueueA::operator=(const QueueA& src) {
   if (this != &src) {
@@ -50,6 +47,7 @@ void QueueA::pop() noexcept {
       head_ = (head_ + 1) % size_;
     } else {
       head_ = -1;
+      tail_ = -1;
     }
   }
 }
@@ -65,17 +63,19 @@ void QueueA::push(const T val) {
   } else {
     if (head_ == (tail_ + 1) % size_) {
       // resize
-      T* buf = new T[size_ * 2];
-      std::swap(buf, data_);
-      if (head_ < tail_) {
-        std::copy(buf + head_, buf + tail_ + 1, data_);
+      std::ptrdiff_t old_count = count();
+      T* new_data = new T[size_ * 2];
+      if (head_ <= tail_) {
+        std::copy(data_ + head_, data_ + tail_ + 1, new_data);
       } else {
-        std::copy(buf + head_, buf + size_, data_);
-        std::copy(buf, buf + tail_ + 1, data_ + size_ - head_);
+        std::copy(data_ + head_, data_ + size_, new_data);
+        std::copy(data_, data_ + tail_ + 1, new_data + size_ - head_);
       }
-      delete[] buf;
+      delete[] data_;
+      data_ = new_data;
       size_ *= 2;
-      tail_ = count();
+      head_ = 0;
+      tail_ = old_count - 1;
     } else {
       tail_ = (tail_ + 1) % size_;
     }
@@ -89,7 +89,6 @@ QueueA::T& QueueA::top() {
   }
   return data_[head_];
 }
-
 const QueueA::T& QueueA::top() const {
   if (is_empty()) {
     throw std::logic_error("QueueA - try get top from empty queue.");
@@ -99,6 +98,7 @@ const QueueA::T& QueueA::top() const {
 
 void QueueA::clear() noexcept {
   head_ = -1;
+  tail_ = -1; 
 }
 
 std::ptrdiff_t QueueA::count() const {
