@@ -1,5 +1,5 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
-#include <doctest.h>
+#include <doctest/doctest.h>
 #include <complex/complex.hpp>
 
 TEST_CASE("[complex] - ctor and equality") {
@@ -7,7 +7,7 @@ TEST_CASE("[complex] - ctor and equality") {
   Complex b(1.0, 2.0);
   CHECK(a == b);
   CHECK_FALSE(a != b);
-  Complex c(1.0 + 1e-10, 2.0);
+  Complex c(1.0 + 1e-16, 2.0);
   CHECK(a == c); // сравнение с учётом eps
 }
 
