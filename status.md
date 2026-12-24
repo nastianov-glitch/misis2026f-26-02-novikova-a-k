@@ -1,6 +1,5 @@
-STAMP: 20261224-094702
+STAMP: 20261224-141631
 OK: file codeforces.id is correct
-ERROR: file .h. is absent
 OK: CMake generator successed
 OK: folder prj.codeforces structure is correct
 STATUS: lab complex - test-ok
@@ -14,7 +13,7 @@ STATUS: lab arrayt - test-ok
 ERROR: lab stackl - test build failed
 ERROR: lab stacka - test build failed
 ERROR: lab queuea - test build failed
-ERROR: lab queuea - test build failed
+STATUS: lab queuel - test-ok
 STATUS: lab arrayd_m - test-ok
 ERROR: lab stackl_m - test build failed
 ERROR: lab stacka_m - test build failed
