@@ -24,19 +24,19 @@ Release/D:/projects/misis2026f-check/misis2026f-26-02-novikova-a-k/bin.rel/queue
       Start 14: doctest_complex
       Start 15: doctest_complex_io
       Start 16: doctest_complex_m
- 2/27 Test  #1: complex ..........................   Passed    0.76 sec
- 3/27 Test  #2: complex_io .......................   Passed    0.71 sec
+ 2/27 Test  #1: complex ..........................   Passed    0.75 sec
+ 3/27 Test  #2: complex_io .......................   Passed    0.69 sec
  4/27 Test  #3: rational .........................   Passed    0.65 sec
- 5/27 Test  #4: rational_io ......................   Passed    0.59 sec
- 6/27 Test  #5: stacka ...........................   Passed    0.54 sec
- 7/27 Test  #6: stackl ...........................   Passed    0.49 sec
- 8/27 Test  #8: queuel ...........................   Passed    0.45 sec
- 9/27 Test  #9: arrayd ...........................   Passed    0.40 sec
-10/27 Test #10: arrayt ...........................   Passed    0.35 sec
-11/27 Test #11: doctest_arrayd ...................   Passed    0.30 sec
-12/27 Test #12: doctest_arrayd_m .................   Passed    0.25 sec
-13/27 Test #13: doctest_arrayt ...................   Passed    0.19 sec
-14/27 Test #14: doctest_complex ..................   Passed    0.14 sec
+ 5/27 Test  #4: rational_io ......................   Passed    0.60 sec
+ 6/27 Test  #5: stacka ...........................   Passed    0.55 sec
+ 7/27 Test  #6: stackl ...........................   Passed    0.50 sec
+ 8/27 Test  #8: queuel ...........................   Passed    0.44 sec
+ 9/27 Test  #9: arrayd ...........................   Passed    0.39 sec
+10/27 Test #10: arrayt ...........................   Passed    0.34 sec
+11/27 Test #11: doctest_arrayd ...................   Passed    0.29 sec
+12/27 Test #12: doctest_arrayd_m .................   Passed    0.23 sec
+13/27 Test #13: doctest_arrayt ...................   Passed    0.18 sec
+14/27 Test #14: doctest_complex ..................   Passed    0.12 sec
       Start 17: doctest_rational
       Start 18: doctest_rational_io
       Start 19: doctest_rational_m
@@ -102,17 +102,17 @@ D:/projects/misis2026f-check/misis2026f-26-02-novikova-a-k/bin.check/Release/doc
 Release/D:/projects/misis2026f-check/misis2026f-26-02-novikova-a-k/bin.check/doctest_stackl_m.exe
 Release/D:/projects/misis2026f-check/misis2026f-26-02-novikova-a-k/bin.check/doctest_stackl_m.exe.exe
 20/27 Test #27: doctest_stackl_m .................***Not Run   0.00 sec
-21/27 Test #15: doctest_complex_io ...............   Passed    0.38 sec
-22/27 Test #16: doctest_complex_m ................   Passed    0.32 sec
-23/27 Test #17: doctest_rational .................   Passed    0.27 sec
-24/27 Test #18: doctest_rational_io ..............***Failed    0.21 sec
-25/27 Test #19: doctest_rational_m ...............   Passed    0.16 sec
+21/27 Test #15: doctest_complex_io ...............   Passed    0.33 sec
+22/27 Test #16: doctest_complex_m ................   Passed    0.29 sec
+23/27 Test #17: doctest_rational .................   Passed    0.23 sec
+24/27 Test #18: doctest_rational_io ..............***Failed    0.18 sec
+25/27 Test #19: doctest_rational_m ...............   Passed    0.13 sec
 26/27 Test #22: doctest_queuel ...................   Passed    0.09 sec
-27/27 Test #23: doctest_queuel_m .................   Passed    0.05 sec
+27/27 Test #23: doctest_queuel_m .................   Passed    0.04 sec
 
 70% tests passed, 8 tests failed out of 27
 
-Total Test time (real) =   1.23 sec
+Total Test time (real) =   1.17 sec
 
 The following tests FAILED:
 	  7 - queuea (Not Run)

@@ -1,4 +1,4 @@
-STAMP: 20261223-225152
+STAMP: 20261224-094702
 OK: file codeforces.id is correct
 ERROR: file .h. is absent
 OK: CMake generator successed
@@ -19,4 +19,4 @@ STATUS: lab arrayd_m - test-ok
 ERROR: lab stackl_m - test build failed
 ERROR: lab stacka_m - test build failed
 ERROR: lab queuea_m - test build failed
-ERROR: lab queuea_m - test build failed
+STATUS: lab queuel_m - test-ok
